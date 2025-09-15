@@ -1,0 +1,115 @@
+body {
+    margin: 0;
+    background-color: rgb(216, 216, 216);
+    color: #110B11;
+    font-family: "Emblema One";
+}
+
+header {
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5em;
+}
+
+section {
+    display: flex;              /* flexbox zamiast inline-block */
+    flex-wrap: wrap;
+    gap: 5em;                   /* odstępy między kafelkami */
+    justify-content: center;
+    align-items: flex-start;    /* WAŻNE: wyrównanie do góry */
+    padding-bottom: 1.5em;
+}
+
+.tile {
+    text-align: center;
+    font-size: 1.4em;
+}
+
+.testing-img {
+    background-color: #63768D;
+    height: 8em;
+    border-radius: 5%;
+}
+
+.circle-button {
+    height: 4em;
+    width: 4em;  
+    border-radius: 50%;
+    background: #5B8C5A;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s;
+    user-select: none;      
+    border: 2px solid black;      
+}
+
+.set {
+    display: flex;
+    flex-direction: column;   /* ustawienie w kolumnie */
+    align-items: center;      /* wyśrodkuj w poziomie */
+}
+
+.set-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.minus {
+    background-color: #63768D;
+    height: 4em;
+    width: 1.2em; 
+    transition: background 0.3s;
+    cursor: pointer;
+    border-right: 2px solid black;
+}
+
+.switch-button {
+    background-color: #63768D;
+    height: 4em;
+    width: 4.5em;  
+}
+
+.plus {
+    border-left: 2px solid black;
+    background-color: #63768D;
+    height: 4em;
+    width: 1.2em; 
+    transition: background 0.3s;
+    cursor: pointer;
+}
+
+.unactive {
+    height: 4em;
+    width: 4em;  
+    border-radius: 50%;
+    background: #546477;
+}
+
+.content {
+    color: white;
+    font-size: 2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.timers {
+    display: flex;
+    gap: 20px;
+}
+
+.circle-button:hover {
+    background: black;
+}
+
+.minus:hover {
+    background: #546477;
+}
+
+.plus:hover {
+    background: #546477;
+}

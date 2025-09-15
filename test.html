@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>3 niezależne minutniki</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f4f4f9;
+    }
+
+    .timers {
+      display: flex;
+      gap: 20px;
+    }
+
+    .circle-button {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #4CAF50;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      user-select: none;
+    }
+
+    .circle-button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>3 niezależne minutniki</h1>
+  <div class="timers">
+    <div class="circle-button" data-time="30">30</div>
+    <div class="circle-button" data-time="15">15</div>
+    <div class="circle-button" data-time="40">40</div>
+  </div>
+
+  <script>
+    // Dla każdego minutnika przechowujemy jego własny stan
+    document.querySelectorAll(".circle-button").forEach(button => {
+      let timerId = null;
+      let timeLeft = parseInt(button.dataset.time, 10);
+
+      function updateDisplay() {
+        button.textContent = timeLeft;
+      }
+
+      function countdown() {
+        if (timeLeft > 0) {
+          timeLeft--;
+          updateDisplay();
+        } else {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      button.addEventListener("click", () => {
+        // Restart minutnika od wartości początkowej zapisanej w data-time
+        timeLeft = parseInt(button.dataset.time, 10);
+        updateDisplay();
+        clearInterval(timerId);
+        timerId = setInterval(countdown, 1000);
+      });
+
+      // Ustaw wartość początkową
+      updateDisplay();
+    });
+  </script>
+
+</body>
+</html>
