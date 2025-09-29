@@ -1,3 +1,6 @@
+html {
+    scroll-behavior: smooth;
+}
 body {
     margin: 0;
     background-color: rgb(216, 216, 216);
@@ -8,7 +11,21 @@ body {
 header {
     text-align: center;
 }
+.nav-bar ul{
+    display: flex;
+    justify-content: space-around;
+    border-top: 2px solid #110B11;
+    padding-top: 20px;
+}
 
+.nav-bar ul a li {
+    list-style-type: none;
+    color: #110B11;
+    font-size: 1.2em;
+}
+.nav-bar ul a {
+    text-decoration: none;
+}
 h1 {
     font-size: 2.5em;
 }
@@ -28,9 +45,14 @@ section {
 }
 
 .testing-img {
+    display: flex;
+    width: 300px;
     background-color: #63768D;
     height: 8em;
     border-radius: 5%;
+    color: white;
+    box-sizing: border-box;
+    padding: 10px;
 }
 
 .circle-button {
@@ -112,4 +134,9 @@ section {
 
 .plus:hover {
     background: #546477;
+}
+h2 {
+    text-align: center;
+    border-top: 2px solid #110B11;
+    padding-top: 20px;
 }
